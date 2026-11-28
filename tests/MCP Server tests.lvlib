@@ -38,6 +38,7 @@
 			<Item Name="fake tool special labels.vi" Type="VI" URL="../fake tool special labels.vi"/>
 			<Item Name="fake tool two questions.vi" Type="VI" URL="../fake tool two questions.vi"/>
 			<Item Name="fake tool unwired error.vi" Type="VI" URL="../fake tool unwired error.vi"/>
+			<Item Name="fake unwired error subvi.vi" Type="VI" URL="../fake unwired error subvi.vi"/>
 			<Item Name="fake_tool_say_hello.vi" Type="VI" URL="../fake_tool_say_hello.vi"/>
 		</Item>
 	</Item>
