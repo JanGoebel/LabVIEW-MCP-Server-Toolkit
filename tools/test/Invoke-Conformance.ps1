@@ -47,11 +47,23 @@ if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
     Write-Host '::error::npx (Node.js) is not installed; the conformance suite cannot run.'
     exit 2
 }
-if (Test-Path $OutDir) { Remove-Item -Recurse -Force $OutDir }
-New-Item -ItemType Directory -Force $OutDir | Out-Null
+# Results go to a subfolder of -OutDir that this script creates and marks itself.
+# Only a folder carrying that mark is cleared before a run, so pointing -OutDir at
+# a folder with other content never deletes it.
+$resultDir = Join-Path $OutDir 'conformance-results'
+$mark = Join-Path $resultDir '.created-by-invoke-conformance'
+if (Test-Path $resultDir) {
+    if (-not (Test-Path $mark) -and (Get-ChildItem -Force $resultDir | Select-Object -First 1)) {
+        Write-Host "::error::$resultDir exists, is not empty and was not created by this script; not deleting it. Choose another -OutDir."
+        exit 2
+    }
+    Remove-Item -Recurse -Force $resultDir
+}
+New-Item -ItemType Directory -Force $resultDir | Out-Null
+New-Item -ItemType File -Force $mark | Out-Null
 
 $arguments = @('--yes', "@modelcontextprotocol/conformance@$SuiteVersion", 'server', '--url', $Url,
-               '--timeout', $TimeoutMs, '-o', $OutDir)
+               '--timeout', $TimeoutMs, '-o', $resultDir)
 if ($Scenario) {
     $arguments += @('--scenario', $Scenario, '--spec-version', $Requirements)
 } else {
@@ -63,5 +75,5 @@ Write-Host "MCP conformance suite $SuiteVersion, requirements $Requirements, aga
 & npx @arguments
 $code = $LASTEXITCODE
 Write-Host ''
-Write-Host "Results (checks.json per scenario): $OutDir"
+Write-Host "Results (checks.json per scenario): $resultDir"
 exit $code

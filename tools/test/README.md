@@ -64,7 +64,9 @@ example audio content, resource templates, and sampling and roots, which MCP
 2026-07-28 deprecates). The exit code is 0 when every failure is in the
 baseline and every baselined entry still fails, and 1 for a regression or for a
 baselined entry that now passes (then remove it). The per-scenario results
-(`checks.json`) are written to `-OutDir`.
+(`checks.json`) are written to the subfolder `conformance-results` of `-OutDir`.
+The script clears that subfolder before each run, but only if it created it;
+it never deletes anything else in `-OutDir`.
 
 ## Test-WithCodex.ps1
 
