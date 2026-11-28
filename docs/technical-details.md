@@ -218,7 +218,32 @@ repeats the call with the answer. The tool VI therefore runs twice.
 This needs a client that speaks MCP 2026-07-28 and declares the `elicitation`
 capability. For any other client the VI returns *not supported* without
 sending anything. Keys must be unique within one tool, since a tool can ask
-several questions, one per round trip.
+several questions, one per round trip. Prompt VIs can ask the same way: a
+`prompts/get` is answered with `input_required` too.
+
+A client sends back only the answers to the latest questions. So that a tool
+asking several questions in several rounds keeps the earlier answers, every
+`input_required` result carries a `requestState`: an opaque token
+(`mcp-rs-…`). The answers so far stay in the server, bound to the method, the
+tool or prompt name and the arguments; the retry's token brings them back.
+The arguments are compared in canonical form (object keys sorted at every
+depth, no whitespace), and missing arguments count as `{}`.
+
+With a token, only the answers to the questions asked in that round are taken
+from the retry; answers to other keys are ignored. Refused with `400` and
+`-32602`: a `requestState` that is not a non-empty string (`42`, `{}`, `""`),
+a token that is unknown, older than 10 minutes, already used up, issued by another
+running server, or sent with
+another tool, prompt or arguments, and answers that would make the kept state
+larger than 64 KB. A token is used up once its call completes (no new
+questions), so the last round cannot be replayed; an earlier round may be
+sent again while the call is still pending. Each server keeps at most 64
+states, and `Stop.vi` forgets the states of the server it stops.
+
+Only an `elicitation` capability that is an object, empty or with `form`,
+counts as form support: `null` or `{"url":{}}` do not. A body that is not
+valid JSON is never treated as MCP 2026-07-28, whatever the headers say, so
+it is answered like any parse error (`-32700`, id `null`).
 
 ## Progress and cancellation
 
