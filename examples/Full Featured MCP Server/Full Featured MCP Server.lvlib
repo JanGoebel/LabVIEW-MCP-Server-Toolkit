@@ -31,6 +31,7 @@
 				<Item Name="Event Hits.vi" Type="VI" URL="../Market/Event Hits.vi"/>
 				<Item Name="Good Outcome.vi" Type="VI" URL="../Market/Good Outcome.vi"/>
 				<Item Name="Indexed History.vi" Type="VI" URL="../Market/Indexed History.vi"/>
+				<Item Name="Market Clock.vi" Type="VI" URL="../Market/Market Clock.vi"/>
 				<Item Name="News Impact.vi" Type="VI" URL="../Market/News Impact.vi"/>
 				<Item Name="News Ticker Text.vi" Type="VI" URL="../Market/News Ticker Text.vi"/>
 				<Item Name="Percent Change.vi" Type="VI" URL="../Market/Percent Change.vi"/>
@@ -73,6 +74,7 @@
 		<Item Name="Advance Market.vi" Type="VI" URL="../Advance Market.vi"/>
 		<Item Name="Server FGV.vi" Type="VI" URL="../Server FGV.vi"/>
 		<Item Name="Start Market.vi" Type="VI" URL="../Start Market.vi"/>
+		<Item Name="Trim MCP Log.vi" Type="VI" URL="../Trim MCP Log.vi"/>
 	</Item>
 	<Item Name="main.vi" Type="VI" URL="../main.vi"/>
 </Library>
