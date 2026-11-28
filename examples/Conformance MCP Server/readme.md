@@ -38,6 +38,8 @@ prompt VI is its MCP name.
 | Tool | `test_input_required_result_request_state` | Asks "Please confirm" (key `confirm`) and answers "state-ok: confirmed" |
 | Tool | `test_input_required_result_multi_round` | Asks for a name (key `step1`), then for a color (key `step2`) |
 | Tool | `test_input_required_result_tampered_state` | Asks "Please confirm" (key `confirm`); the suite retries with a changed `requestState`, which the server refuses |
+| Tool | `test_streaming_elicitation` | Asks "What is your name?" (key `user_name`), like `test_input_required_result_elicitation`; the suite checks that the response carries no request of the server, only the `input_required` result |
+| Tool | `test_logging_tool` | Returns the text "This tool sends no log messages."; the toolkit cannot log to the client, so the suite's check that nothing is logged without a `logLevel` has a tool to call |
 | Prompt | `test_simple_prompt` | Returns "This is a simple prompt for testing." |
 | Prompt | `test_prompt_with_arguments` | Required arguments `arg1` and `arg2`, both put into the text |
 | Prompt | `test_input_required_result_prompt` | Asks "What context should the prompt use?" (key `user_context`) |
@@ -53,6 +55,6 @@ with `Ask User.vi`; the resources get their uri from the `uri` input of
 The suite also has fixtures for features this toolkit does not have: audio
 content, embedded resources and mixed content in tool results, prompts with an
 image or an embedded resource, resource templates, sampling and roots requests,
-logging, the tasks extension and a few more. They are not faked here. Their
+the tasks extension and a few more. They are not faked here. Their
 scenarios fail and are listed, each with its reason, in
 `tools/test/conformance-baseline.yml`.
