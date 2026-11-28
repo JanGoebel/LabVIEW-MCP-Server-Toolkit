@@ -1,4 +1,4 @@
-﻿<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Library LVVersion="20008000">
 	<Property Name="NI.Lib.Icon" Type="Bin">)!#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!)[!!!*Q(C=\&gt;7^&lt;&gt;N1&amp;-8RQS#&amp;7`5J!KVQ6^!!11#N=&amp;&gt;1SV*RF@9!HI!&lt;#&amp;LB4B"!+WA&amp;ZM_H"]%QH#AQ&lt;$C&amp;36V:/O`L*`+"FNJR*XX7@/MY`08YZ`&lt;Z5H/L_:HWO&lt;W74P/F^^0RF`0QJ`'([^$(J'@8@YH`R?UX$HU=(]@\(O0.4@LG?X&lt;1]C#CCD+66'B:;C\S)C`S)C`S)D?ZS5VO=J/&lt;0-G40-G40-G40-C$0-C$0-C$P*XE)B?ZS#%6CR=,&amp;:-7%R3&gt;I;BY+TS&amp;J`!5(L[K]"3?QF.Y#A^&gt;6(A+4_%J0)7(93I]B;@Q&amp;*\#QV2.5OUERV.YG&amp;\'9TT'9TT'QZ)S(A-QCZG*T31Q:"L."_-R(O0BIYT(?)T(?)S(:BG0]2C0]2A01^J6=&gt;-M*TE?JF(C34S**`%E(K:7YEE]C3@R*"[75_**0!EC74#:()+315G(Z%PC34T]5?**0)EH]31?GNI&gt;SH:F&amp;MVSEO-*0)%H]!3?Q--5#DS"*`!%HM$$N!I]A3@Q"*\!QV)+0)%H]!319&amp;'76T":-$$I&amp;!3"BV@&lt;,&gt;(OEJMEWCHVT;O_+&gt;5XG`IG5N]=[D&gt;&gt;`7;KXS4VC[^_5&gt;5PFPJ&amp;50^R[GBVD0IC[I/8DDLT@K+/V%4NK2WVJ4&lt;5GFIN1V_ZY`F]VOFUUP&amp;YV$2.WO`XWOVWWG[XWGQW7K`87KV7V]@!6]\L!_(S8"LZX/L(QT$__D[-UZ&gt;BP0`'^Z`$N9V[I`_F`]'T5:`U?&amp;[OU7_&lt;.QS^!!!!!!</Property>
 	<Property Name="NI.Lib.Version" Type="Str">1.0.0.0</Property>
@@ -183,6 +183,10 @@
 			<Item Name="Tool List Cache.vi" Type="VI" URL="../Tool List Cache.vi"/>
 			<Item Name="Cached Tool List.vi" Type="VI" URL="../Cached Tool List.vi"/>
 			<Item Name="Valid Input Response.vi" Type="VI" URL="../Valid Input Response.vi"/>
+			<Item Name="New Request State Token.vi" Type="VI" URL="../New Request State Token.vi"/>
+			<Item Name="Limit Request States Per Server.vi" Type="VI" URL="../Limit Request States Per Server.vi"/>
+			<Item Name="Clear Server Request States.vi" Type="VI" URL="../Clear Server Request States.vi"/>
+			<Item Name="Take Request State.vi" Type="VI" URL="../Take Request State.vi"/>
 		</Item>
 		<Item Name="SSE" Type="Folder">
 			<Item Name="MCP SSE Response.lvclass" Type="LVClass" URL="../MCP SSE Response/MCP SSE Response.lvclass"/>

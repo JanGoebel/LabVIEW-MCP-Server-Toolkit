@@ -61,6 +61,8 @@
 		<Item Name="Add Fixture Unwired Error Tool.vi" Type="VI" URL="../Add Fixture Unwired Error Tool.vi"/>
 		<Item Name="JSON item equals.vi" Type="VI" URL="../JSON item equals.vi"/>
 		<Item Name="Progress Fixture Record.vi" Type="VI" URL="../Progress Fixture Record.vi"/>
+		<Item Name="Request State After Restart.vi" Type="VI" URL="../Request State After Restart.vi"/>
+		<Item Name="Request State Other Server.vi" Type="VI" URL="../Request State Other Server.vi"/>
 		<Item Name="Send HTTP request (custom).vi" Type="VI" URL="../Send HTTP request (custom).vi"/>
 		<Item Name="Send HTTP request.vi" Type="VI" URL="../Send HTTP request.vi"/>
 		<Item Name="Send MCP request (headers).vi" Type="VI" URL="../Send MCP request (headers).vi"/>
