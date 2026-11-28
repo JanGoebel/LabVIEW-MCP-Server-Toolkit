@@ -15,7 +15,9 @@
 		<Item Name="test_input_required_result_multi_round.vi" Type="VI" URL="../tools/test_input_required_result_multi_round.vi"/>
 		<Item Name="test_input_required_result_request_state.vi" Type="VI" URL="../tools/test_input_required_result_request_state.vi"/>
 		<Item Name="test_input_required_result_tampered_state.vi" Type="VI" URL="../tools/test_input_required_result_tampered_state.vi"/>
+		<Item Name="test_logging_tool.vi" Type="VI" URL="../tools/test_logging_tool.vi"/>
 		<Item Name="test_simple_text.vi" Type="VI" URL="../tools/test_simple_text.vi"/>
+		<Item Name="test_streaming_elicitation.vi" Type="VI" URL="../tools/test_streaming_elicitation.vi"/>
 		<Item Name="test_tool_with_progress.vi" Type="VI" URL="../tools/test_tool_with_progress.vi"/>
 	</Item>
 	<Item Name="Add Conformance Fixtures.vi" Type="VI" URL="../Add Conformance Fixtures.vi"/>
