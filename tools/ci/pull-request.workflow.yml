@@ -1,7 +1,7 @@
 name: Pull Request Review
 
-# For every pull request against main: runs the Caraya suite and the
-# protocol tester against a running test server, creates a graphical diff of
+# For every pull request, whatever branch it targets: runs the Caraya suite
+# and the protocol tester against a running test server, creates a graphical diff of
 # the changed VIs, posts all of it as one comment on the pull request, and
 # builds an installable test package.
 # Publishing stays in release.yml.
@@ -15,14 +15,20 @@ name: Pull Request Review
 # (GITHUB_OUTPUT, GITHUB_ENV, GITHUB_STEP_SUMMARY) are written as UTF-8
 # without BOM.
 
+# No branch filter: a pull request stacked on another pull request's branch
+# is reviewed too. "edited" is listed so that a pull request GitHub retargets
+# to main (after the one below it is merged and its branch deleted) gets a
+# run without a new push. Edits of only the title or description also send
+# "edited"; the jobs skip those (see BASE_CHANGED_OR_NOT_EDITED below).
 on:
   pull_request:
-    branches:
-      - main
+    types: [opened, synchronize, reopened, edited]
 
 # A new push to the same pull request cancels the run that is still going.
+# An edit of only the title or description gets a group of its own (its run
+# id), so it does not cancel a review that is running.
 concurrency:
-  group: pr-${{ github.event.pull_request.number }}
+  group: pr-${{ github.event.pull_request.number }}-${{ (github.event.action == 'edited' && !github.event.changes.base) && github.run_id || 'review' }}
   cancel-in-progress: true
 
 # Every run step goes through Windows PowerShell with the execution policy
@@ -63,7 +69,9 @@ jobs:
   review:
     # The runner is self-hosted and the repo is public: only run for branches
     # of this repository, never for pull requests from forks.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # BASE_CHANGED_OR_NOT_EDITED: an "edited" event runs only when the base
+    # branch changed, not for a new title or description.
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.action != 'edited' || github.event.changes.base)
     runs-on: self-hosted
     # The first run on a fresh runner installs the VIPM packages into two
     # LabVIEW versions, which takes far longer than a normal run.
@@ -308,7 +316,9 @@ jobs:
     needs: review
     # Same fork guard as the review job, stated here too so this job never
     # runs code of a fork on the self-hosted runner, whatever "needs" does.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # BASE_CHANGED_OR_NOT_EDITED: an "edited" event runs only when the base
+    # branch changed, not for a new title or description.
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.action != 'edited' || github.event.changes.base)
     runs-on: self-hosted
     permissions:
       contents: read
