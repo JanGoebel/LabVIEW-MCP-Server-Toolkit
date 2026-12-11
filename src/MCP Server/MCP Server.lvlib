@@ -181,6 +181,7 @@
 			<Item Name="Limit Request States Per Server.vi" Type="VI" URL="../Limit Request States Per Server.vi"/>
 			<Item Name="Clear Server Request States.vi" Type="VI" URL="../Clear Server Request States.vi"/>
 			<Item Name="Take Request State.vi" Type="VI" URL="../Take Request State.vi"/>
+			<Item Name="SHA-256 Hex Digest.vi" Type="VI" URL="../SHA-256 Hex Digest.vi"/>
 		</Item>
 		<Item Name="SSE" Type="Folder">
 			<Item Name="MCP SSE Response.lvclass" Type="LVClass" URL="../MCP SSE Response/MCP SSE Response.lvclass"/>
