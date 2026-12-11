@@ -5,6 +5,7 @@
 	<Property Name="NI.LV.All.SourceOnly" Type="Bool">true</Property>
 	<Item Name="fakes" Type="Folder">
 		<Item Name="prompts" Type="Folder">
+			<Item Name="fake prompt ask user.vi" Type="VI" URL="../fake prompt ask user.vi"/>
 			<Item Name="fake prompt broken vi.vi" Type="VI" URL="../fake prompt broken vi.vi"/>
 			<Item Name="fake prompt concatanate strings.vi" Type="VI" URL="../fake prompt concatanate strings.vi"/>
 			<Item Name="fake prompt name clash.vi" Type="VI" URL="../fake prompt name clash.vi"/>
@@ -17,6 +18,7 @@
 		</Item>
 		<Item Name="tools" Type="Folder">
 			<Item Name="fake tool add.vi" Type="VI" URL="../fake tool add.vi"/>
+			<Item Name="fake tool added later.vi" Type="VI" URL="../fake tool added later.vi"/>
 			<Item Name="fake tool annotated.vi" Type="VI" URL="../fake tool annotated.vi"/>
 			<Item Name="fake tool array shapes.vi" Type="VI" URL="../fake tool array shapes.vi"/>
 			<Item Name="fake tool arrays.vi" Type="VI" URL="../fake tool arrays.vi"/>
@@ -34,6 +36,7 @@
 			<Item Name="fake tool schema details.vi" Type="VI" URL="../fake tool schema details.vi"/>
 			<Item Name="fake tool schema shapes.vi" Type="VI" URL="../fake tool schema shapes.vi"/>
 			<Item Name="fake tool special labels.vi" Type="VI" URL="../fake tool special labels.vi"/>
+			<Item Name="fake tool two questions.vi" Type="VI" URL="../fake tool two questions.vi"/>
 			<Item Name="fake tool unwired error.vi" Type="VI" URL="../fake tool unwired error.vi"/>
 			<Item Name="fake unwired error subvi.vi" Type="VI" URL="../fake unwired error subvi.vi"/>
 			<Item Name="fake_tool_say_hello.vi" Type="VI" URL="../fake_tool_say_hello.vi"/>
@@ -42,7 +45,9 @@
 	<Item Name="SubVIs" Type="Folder">
 		<Item Name="Add Fixture Annotated Tool.vi" Type="VI" URL="../Add Fixture Annotated Tool.vi"/>
 		<Item Name="Add Fixture Array Shapes Tool.vi" Type="VI" URL="../Add Fixture Array Shapes Tool.vi"/>
+		<Item Name="Add Fixture Ask User Prompt.vi" Type="VI" URL="../Add Fixture Ask User Prompt.vi"/>
 		<Item Name="Add Fixture Confirm Tool.vi" Type="VI" URL="../Add Fixture Confirm Tool.vi"/>
+		<Item Name="Add Fixture Custom URI.vi" Type="VI" URL="../Add Fixture Custom URI.vi"/>
 		<Item Name="Add Fixture Error Descriptions Tool.vi" Type="VI" URL="../Add Fixture Error Descriptions Tool.vi"/>
 		<Item Name="Add Fixture Files.vi" Type="VI" URL="../Add Fixture Files.vi"/>
 		<Item Name="Add Fixture Picture Tool.vi" Type="VI" URL="../Add Fixture Picture Tool.vi"/>
@@ -52,9 +57,12 @@
 		<Item Name="Add Fixture Schema Shapes Tool.vi" Type="VI" URL="../Add Fixture Schema Shapes Tool.vi"/>
 		<Item Name="Add Fixture Special Labels Tool.vi" Type="VI" URL="../Add Fixture Special Labels Tool.vi"/>
 		<Item Name="Add Fixture Tool.vi" Type="VI" URL="../Add Fixture Tool.vi"/>
+		<Item Name="Add Fixture Two Questions Tool.vi" Type="VI" URL="../Add Fixture Two Questions Tool.vi"/>
 		<Item Name="Add Fixture Unwired Error Tool.vi" Type="VI" URL="../Add Fixture Unwired Error Tool.vi"/>
 		<Item Name="JSON item equals.vi" Type="VI" URL="../JSON item equals.vi"/>
 		<Item Name="Progress Fixture Record.vi" Type="VI" URL="../Progress Fixture Record.vi"/>
+		<Item Name="Request State After Restart.vi" Type="VI" URL="../Request State After Restart.vi"/>
+		<Item Name="Request State Other Server.vi" Type="VI" URL="../Request State Other Server.vi"/>
 		<Item Name="Send HTTP request (custom).vi" Type="VI" URL="../Send HTTP request (custom).vi"/>
 		<Item Name="Send HTTP request.vi" Type="VI" URL="../Send HTTP request.vi"/>
 		<Item Name="Send MCP request (headers).vi" Type="VI" URL="../Send MCP request (headers).vi"/>
@@ -67,6 +75,7 @@
 		<Item Name="test batch.vi" Type="VI" URL="../test batch.vi"/>
 		<Item Name="test broken tool message.vi" Type="VI" URL="../test broken tool message.vi"/>
 		<Item Name="test broken tool.vi" Type="VI" URL="../test broken tool.vi"/>
+		<Item Name="test completion complete.vi" Type="VI" URL="../test completion complete.vi"/>
 		<Item Name="test elicitation.vi" Type="VI" URL="../test elicitation.vi"/>
 		<Item Name="test empty msg.vi" Type="VI" URL="../test empty msg.vi"/>
 		<Item Name="test http get rejected.vi" Type="VI" URL="../test http get rejected.vi"/>
@@ -75,6 +84,7 @@
 		<Item Name="Test Initialize.vi" Type="VI" URL="../Test Initialize.vi"/>
 		<Item Name="Test Initialized.vi" Type="VI" URL="../Test Initialized.vi"/>
 		<Item Name="test internal error message.vi" Type="VI" URL="../test internal error message.vi"/>
+		<Item Name="test invalid input response.vi" Type="VI" URL="../test invalid input response.vi"/>
 		<Item Name="test labview version.vi" Type="VI" URL="../test labview version.vi"/>
 		<Item Name="test malformed json.vi" Type="VI" URL="../test malformed json.vi"/>
 		<Item Name="test modern errors.vi" Type="VI" URL="../test modern errors.vi"/>
@@ -88,15 +98,19 @@
 		<Item Name="test progress cancel by close.vi" Type="VI" URL="../test progress cancel by close.vi"/>
 		<Item Name="test progress legacy cancel.vi" Type="VI" URL="../test progress legacy cancel.vi"/>
 		<Item Name="test progress notifications.vi" Type="VI" URL="../test progress notifications.vi"/>
+		<Item Name="test prompt elicitation.vi" Type="VI" URL="../test prompt elicitation.vi"/>
 		<Item Name="test prompt required argument.vi" Type="VI" URL="../test prompt required argument.vi"/>
 		<Item Name="test prompt without arguments.vi" Type="VI" URL="../test prompt without arguments.vi"/>
 		<Item Name="test prompts list required.vi" Type="VI" URL="../test prompts list required.vi"/>
 		<Item Name="test prompts list.vi" Type="VI" URL="../test prompts list.vi"/>
 		<Item Name="test protocol version fallback.vi" Type="VI" URL="../test protocol version fallback.vi"/>
 		<Item Name="test protocol version negotiation.vi" Type="VI" URL="../test protocol version negotiation.vi"/>
+		<Item Name="test request state refused.vi" Type="VI" URL="../test request state refused.vi"/>
+		<Item Name="test request state rounds.vi" Type="VI" URL="../test request state rounds.vi"/>
 		<Item Name="test request status.vi" Type="VI" URL="../test request status.vi"/>
 		<Item Name="test request without method.vi" Type="VI" URL="../test request without method.vi"/>
 		<Item Name="test resource blob.vi" Type="VI" URL="../test resource blob.vi"/>
+		<Item Name="test resource custom uri.vi" Type="VI" URL="../test resource custom uri.vi"/>
 		<Item Name="test resource not found uri.vi" Type="VI" URL="../test resource not found uri.vi"/>
 		<Item Name="test resource templates list.vi" Type="VI" URL="../test resource templates list.vi"/>
 		<Item Name="test resource text utf8.vi" Type="VI" URL="../test resource text utf8.vi"/>
@@ -116,6 +130,7 @@
 		<Item Name="test tools call.vi" Type="VI" URL="../test tools call.vi"/>
 		<Item Name="test tools list array items.vi" Type="VI" URL="../test tools list array items.vi"/>
 		<Item Name="test tools list array shapes.vi" Type="VI" URL="../test tools list array shapes.vi"/>
+		<Item Name="test tools list cache.vi" Type="VI" URL="../test tools list cache.vi"/>
 		<Item Name="test tools list descriptions defaults ranges.vi" Type="VI" URL="../test tools list descriptions defaults ranges.vi"/>
 		<Item Name="test tools list error descriptions.vi" Type="VI" URL="../test tools list error descriptions.vi"/>
 		<Item Name="test tools list every array has items.vi" Type="VI" URL="../test tools list every array has items.vi"/>
