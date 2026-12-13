@@ -1,0 +1,56 @@
+# Expected failures of the official MCP conformance suite
+# (@modelcontextprotocol/conformance, server scenarios, requirements 2026-07-28)
+# against examples/Conformance MCP Server. Used by Invoke-Conformance.ps1.
+#
+# Every entry needs a feature this toolkit does not have, or (marked as such)
+# a gap of the toolkit that is still open. An entry that starts to pass makes the run fail,
+# so the list cannot go stale: remove the entry then.
+server:
+  # --- Tool results are the VI's outputs: one JSON text block, structuredContent
+  #     and images from picture indicators. A tool cannot return other content types.
+  - tools-call-audio                 # audio content
+  - tools-call-embedded-resource     # embedded resource content
+  - tools-call-mixed-content         # text + image + embedded resource in one result
+
+  # --- A prompt VI returns one text message.
+  - prompts-get-embedded-resource
+  - prompts-get-with-image
+
+  # --- Resources are files; there are no resource templates.
+  - resources-templates-read
+
+  # --- Sampling and roots are deprecated in MCP 2026-07-28 (SEP-2577); the toolkit
+  #     asks the user (elicitation) only.
+  - input-required-result-basic-sampling
+  - input-required-result-basic-list-roots
+  - input-required-result-multiple-input-requests   # elicitation + sampling + roots in one result
+  - input-required-result-capability-check          # its fixture must offer a sampling request
+
+  # --- server-stateless: MissingRequiredClientCapabilityError (-32021).
+  # A toolkit gap, not an optional feature: a request that needs a capability the client
+  # did not declare MUST be answered with -32021 and HTTP 400, but a tool VI has no way
+  # to make its call answer -32021 (Ask User.vi only reports "not supported" to the tool,
+  # which then returns a normal result). The suite probes this with its diagnostic tool
+  # test_missing_capability, which needs sampling; the example cannot provide it honestly.
+  - server-stateless:sep-2575-server-rejects-undeclared-capability
+  - server-stateless:sep-2575-missing-capability-http-400
+  # The server sends no notifications/message at all, and the fixture tool test_logging_tool
+  # is there, but the check cannot read the answer: it parses the response body line by line
+  # and needs each line to be a whole JSON message. A tools/call result of this toolkit is
+  # valid JSON with line breaks inside (the content array is indented), so no line parses
+  # and the check reports "failed to yield frame structures". Fixing it means a tools/call
+  # result without line breaks.
+  - server-stateless:sep-2575-server-no-log-without-loglevel
+
+  # --- Not scored for 2026-07-28 (extension and pending scenarios), listed so the run is quiet.
+  - tasks-lifecycle                  # the tasks extension is not implemented
+  - tasks-capability-negotiation
+  - tasks-wire-fields
+  - tasks-request-state-removal
+  - tasks-mrtr-input
+  - tasks-request-headers
+  - tasks-dispatch-and-envelope
+  - tasks-required-task-error
+  - tasks-mrtr-composition
+  - json-schema-2020-12              # needs the fixture tool json_schema_2020_12_tool
+  - http-custom-header-server-validation   # needs a tool with x-mcp-header parameters; the toolkit never annotates any
