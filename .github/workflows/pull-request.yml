@@ -260,9 +260,9 @@ jobs:
           & "$ci\tools\ci\Resolve-CiEnvironment.ps1" -For Test -Fix -CleanStart
 
       - name: Build VI Package via VIPM CLI
-        timeout-minutes: 50
+        timeout-minutes: 90
         env:
-          VIPM_CLI_TIMEOUT: 2400
+          VIPM_CLI_TIMEOUT: 5100
           # vipm gives up after 60 s without progress from VIPM Desktop by
           # default ("made no progress ... may be stuck", exit code 124).
           # A build of this package in LabVIEW 2020 takes about 23 minutes on
