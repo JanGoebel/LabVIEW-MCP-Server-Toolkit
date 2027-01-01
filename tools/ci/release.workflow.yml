@@ -229,15 +229,31 @@ jobs:
           # UTF-8 without BOM, which the runner reads (">>" writes UTF-16).
           [System.IO.File]::AppendAllText($env:GITHUB_ENV, "VIP_PATH=$($vipFile.FullName)`n")
 
-      # The tests above ran against src\. This checks what users install:
-      # no tools\, tests\ or .ps1 entries in the package, and no class
-      # override the build renamed with the jg_mcp_ prefix (such a class is
-      # broken in the installed toolkit). Needs no install.
-      - name: Check Package Contents
+      # The tests above ran against src\, where VIs keep their names. The build
+      # puts jg_mcp_ in front of them, so a toolkit that works in src\ can be
+      # broken once installed: 4.0.0 passed every test above and never answered
+      # a tools/call with a progressToken. This tests what users install, before
+      # anything is published: it checks the package contents, installs the
+      # package into the test LabVIEW, starts each INSTALLED example in turn,
+      # runs tools\test\Test-McpServer.ps1 against it, closes the test LabVIEW
+      # after each and uninstalls the package. A failure ends the job, so
+      # neither the artifact nor the release is created.
+      # Same step as in pull-request.workflow.yml.
+      - name: Test Installed Package
+        timeout-minutes: 45
+        env:
+          VIPM_CLI_TIMEOUT: 1200
+          VIPM_DESKTOP_LIVELINESS_TIMEOUT: 900
         run: |
-          & "$env:GITHUB_WORKSPACE\tools\ci\Test-InstalledPackage.ps1" -ContentsOnly -VipPath "$env:VIP_PATH" `
-            -RepoDir "$env:GITHUB_WORKSPACE" -LabVIEWPath "$env:LABVIEW_PATH" -PortNumber $env:LABVIEW_PORT
-          exit $LASTEXITCODE
+          $reportFile = "$env:RUNNER_TEMP\installed-package-report.txt"
+          & "$env:GITHUB_WORKSPACE\tools\ci\Test-InstalledPackage.ps1" -VipPath "$env:VIP_PATH" -RepoDir "$env:GITHUB_WORKSPACE" `
+            -LabVIEWPath "$env:LABVIEW_PATH" -PortNumber $env:LABVIEW_PORT `
+            -ReportFile $reportFile
+          $status = $LASTEXITCODE
+          $report = if (Test-Path $reportFile) { [System.IO.File]::ReadAllText($reportFile).TrimEnd() } else { '(no report written)' }
+          $fence = '````'
+          [System.IO.File]::AppendAllText($env:GITHUB_STEP_SUMMARY, "### Installed package test`n$fence`n$report`n$fence`n")
+          exit $status
 
       - name: Upload Artifact for Testing
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
